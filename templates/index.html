@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='index.css') }}">
+    <script src="https://cdn.socket.io/4.3.2/socket.io.min.js"></script>
+    <link rel="shortcut icon" href="static/imagens/favicon.png" type="image/x-icon">
+    <title>ChatBot Católica</title>
+</head>
+<body>
+
+    <section class="top-logo">
+        <img class="logo" src="static/imagens/logo.png" alt="Logo Faculdade Católica da Paraíba">
+    </section>
+    <section class="mensagens" id="chat">
+        <h1 class="boas-vindas">Olá! Seja muito bem vindo ao ChatBot da Faculdade Católica da Paraíba. Para começar, digite alguma dúvida.</h1>
+    </section>
+    <section class="area-pergunta">
+        <div class="caixa-texto">
+            <textarea id="pergunta" placeholder="Digite sua pergunta aqui"></textarea>
+        </div>
+        <button disabled onclick="enviar()" class="botao-enviar"><img src="static/imagens/icone_envio.png" alt="Seta de envio"></button>
+        <img src="static/imagens/linha.png" alt="Linha azul">
+    </section>
+
+    <script>
+        const textarea = document.getElementById('pergunta');
+        const botao = document.querySelector('.botao-enviar');
+
+        textarea.addEventListener('input', () => {
+            const texto = textarea.value.trim();
+            botao.disabled = texto === "";
+        });
+
+        const socket = io();
+
+        function enviar(){
+            const pergunta = textarea.value.trim();
+            if (pergunta != "") {
+                const hora = new Date().toLocaleTimeString([], {hour:"2-digit", minute:"2-digit"});
+                
+                const div_chat = document.getElementById('chat');
+                const html = `
+            <div class="bloco-mensagem">
+                <div class="pergunta-balao">
+                    <span class="texto">${pergunta}</span>
+                    <span class="hora-pergunta">${hora}</span>
+                </div>
+            </div>
+            <div class="bloco-mensagem resposta">
+                <div class="resposta-balao">
+                    <span class="texto digitando">⌛ Buscando resposta...</span>
+                    <span class="hora-resposta">${hora}</span>
+                </div>
+            </div>
+        `;
+                div_chat.insertAdjacentHTML('beforeend', html);
+
+                document.getElementById('pergunta').value = "";
+
+                setTimeout(() => {
+                    socket.emit('envia_mensagens', {
+                        pergunta,
+                        hora
+                    });
+                }, 5);
+
+                div_chat.scrollTop = div_chat.scrollHeight;
+            }
+        }
+
+        socket.on("recebe_mensagem", function(mensagem){
+            const boasVindas = document.querySelector('.boas-vindas');
+            if (boasVindas) boasVindas.remove(); 
+
+            const resposta_mensagem = document.querySelector('.digitando');
+            if (resposta_mensagem) {
+                resposta_mensagem.innerHTML = mensagem.resposta;
+                resposta_mensagem.classList.remove('digitando')
+            }
+            const div_chat = document.getElementById('chat');
+            div_chat.scrollTop = div_chat.scrollHeight;
+        });
+    </script>
+</body>
+</html>

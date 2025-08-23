@@ -3,6 +3,8 @@ from flask_jwt_extended import jwt_required, get_jwt_identity
 
 from services.texto import adicionar_texto, pega_todos_textos, deletar_texto
 
+from indexador import indexador
+
 app_texto_bp = Blueprint("app_texto_bp", __name__)
 
 @app_texto_bp.route('/adicionar', methods=['POST'])
@@ -13,8 +15,11 @@ def cria_texto():
         corpo = request.get_json()
         nome = corpo['nome']
         conteudo = corpo['conteudo']
+        pdf = request.files['pdf']
 
         adicionar_texto(nome, conteudo, usuarioLogado)
+
+        indexador()
 
         return jsonify({
             'mensagem': "Texto adicionado com sucesso!"

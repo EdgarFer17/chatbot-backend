@@ -5,13 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="{{ url_for('static', filename='index.css') }}">
     <script src="https://cdn.socket.io/4.3.2/socket.io.min.js"></script>
-    <link rel="shortcut icon" href="static/imagens/favicon.png" type="image/x-icon">
+    <link rel="shortcut icon" href="{{ url_for('static', filename='imagens/favicon.png') }}" type="image/x-icon">
     <title>ChatBot Católica</title>
 </head>
 <body>
 
+    <a class="link-indexador" href="{{ url_for('app_chat_bp.indexador') }}" target="_self" rel="noopener noreferrer">
+        <div class="bloco-link-indexador">
+            <img class="imagem-indexar" src="{{ url_for('static', filename='imagens/icone-upload.png') }}" alt="Ícone de Upload">
+            <p class="paragrafo-indexar">Indexar Arquivo</p>
+        </div>
+    </a>
     <section class="top-logo">
-        <img class="logo" src="static/imagens/logo.png" alt="Logo Faculdade Católica da Paraíba">
+        <img class="logo" src="{{ url_for('static', filename='imagens/logo.png') }}" alt="Logo Faculdade Católica da Paraíba">
     </section>
     <section class="mensagens" id="chat">
         <h1 class="boas-vindas">Olá! Seja muito bem vindo ao ChatBot da Faculdade Católica da Paraíba. Para começar, digite alguma dúvida.</h1>
@@ -20,8 +26,8 @@
         <div class="caixa-texto">
             <textarea id="pergunta" placeholder="Digite sua pergunta aqui"></textarea>
         </div>
-        <button disabled onclick="enviar()" class="botao-enviar"><img src="static/imagens/icone_envio.png" alt="Seta de envio"></button>
-        <img src="static/imagens/linha.png" alt="Linha azul">
+        <button disabled onclick="enviar()" class="botao-enviar"><img src="{{ url_for('static', filename='imagens/icone-envio.png') }}" alt="Seta de envio"></button>
+        <img src="{{ url_for('static', filename='imagens/linha.png') }}" alt="Linha azul">
     </section>
 
     <script>
@@ -64,7 +70,7 @@
                         pergunta,
                         hora
                     });
-                }, 5);
+                }, 1);
 
                 div_chat.scrollTop = div_chat.scrollHeight;
             }

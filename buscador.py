@@ -12,12 +12,12 @@ def buscador(pergunta_usuario):
 
     modelo = SentenceTransformer("all-MiniLM-L6-v2")
 
+    # Aqui eu posso pegar da nuvem, fazendo download ou pela memória, o arquivo e passar para o read_index()
     index = faiss.read_index('docs.index')
 
+    # Aqui eu posso alterar para pegar o arquivo de um bucket
     with open('docs.json') as doc:
         documentos = json.load(doc)
-
-        # print("Olá! Seja muito bem vindo ao ChatBot da Faculdade Católica da Paraíba. Para começar, digite alguma dúvida.")
 
         perguntas_anteriores = ''
 

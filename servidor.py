@@ -1,24 +1,41 @@
-from flask import Flask, render_template
-from flask_socketio import SocketIO, emit
-from buscador import buscador
+from flask import Flask
+
+from extencoes import jwt, socketio, bcrypt
+
+from db.inicializa_banco import inicializa_banco
+
+from dotenv import load_dotenv
+from os import getenv
+
+from routes.usuario import app_usuario_bp
+from routes.chat import app_chat_bp
+from routes.inicio import app_inicio_bp
+from routes.texto import app_texto_bp
+
+from flasgger import Swagger
 
 app = Flask(__name__)
 
-socketio = SocketIO(app)
-mensagens = []
+# Inicializa o banco, criando o banco e as tabelas se não existirem
+inicializa_banco()
 
-@app.route('/')
-def index():
-    return render_template('index.html', mensagens=mensagens)
+# Configura o JWT
+load_dotenv()
+app.config['JWT_SECRET_KEY'] = getenv('JWT_SECRET_KEY')
+jwt.init_app(app)
 
-@socketio.on('envia_mensagens')
-def envia_mensagens(mensagem):
-    pergunta = mensagem['pergunta']
-    resposta = buscador(pergunta)
-    mensagem['resposta'] = resposta
-    mensagens.append(mensagem)
-    emit('recebe_mensagem', mensagem, broadcast=True)
+# Inicializa o Bcrypt para encriptar e descriptar a senha
+bcrypt.init_app(app)
 
+# Inicializa o SocketIO
+socketio.init_app(app)
+
+Swagger(app)
+
+app.register_blueprint(app_inicio_bp, url_prefix="/")
+app.register_blueprint(app_usuario_bp, url_prefix="/usuario")
+app.register_blueprint(app_chat_bp, url_prefix="/chat")
+app.register_blueprint(app_texto_bp, url_prefix="/texto")
 
 if __name__ == '__main__':
     socketio.run(app, host="0.0.0.0", port=5000, debug=True)

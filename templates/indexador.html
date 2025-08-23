@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='index.css') }}">
+    <script src="https://cdn.socket.io/4.3.2/socket.io.min.js"></script>
+    <link rel="shortcut icon" href="static/imagens/favicon.png" type="image/x-icon">
+    <title>Indexador - ChatBot Católica</title>
+</head>
+<body>
+
+    <section class="top-logo">
+        <img class="logo" src="{{ url_for('static', filename='imagens/logo.png') }}" alt="Logo Faculdade Católica da Paraíba">
+    </section>
+    <section class="area-arquivo">
+        <p class="texto-arquivo">Selecione um arquivo no qual você deseja que os usuários possam tirar dúvidas acerca dele.</p>
+        <label for="fupload">Clique aqui para escolher um arquivo</label>
+        <input type="file" id="fupload" class="arquivo" accept=".pdf">
+    </section>
+</body>
+</html>

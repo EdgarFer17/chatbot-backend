@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <link rel="shortcut icon" href="{{ url_for('static', filename='imagens/logo_api.png')}}" type="image/x-icon">
+     <link rel="stylesheet" href="{{ url_for('static', filename='estilo.css') }}">
+    <title>Fast ChatBot API</title>
+</head>
+<body>
+    <main>
+        <section class="container-inicio">
+            <img draggable="false" class="imagem-logo-inicio" src="{{ url_for('static', filename='imagens/logo_api.png')}}" alt="Logo API">
+            <h1 class="boas-vinda-h1">Bem vindo ao Fast ChatBot API</h1>
+            <p class="introducao-texto">Essa é uma API de Integração com Chatbot via PDFs que foi desenvolvida para permitir que documentos em formato PDF sejam enviados, processados e transformados em conhecimento acessível dentro de um assistente virtual. Dessa forma, informações como editais, comunicados, calendários e manuais podem ser consultadas de maneira rápida e interativa através do chatbot. O objetivo dela é facilitar o acesso a informações institucionais ou corporativas, eliminando a necessidade de buscas manuais em documentos extensos. Com a Fast ChatBot API, os usuários podem simplesmente perguntar ao chatbot, que responde utilizando o conteúdo previamente indexado a partir dos PDFs.</p>
+        </section>
+        <section class="container-funcionamento">
+            <h2 class="titulo">Como o Fast ChatBot API funciona?</h2>
+            <section class="infograma-funcionamento">
+                <div class="div-funcionamento">
+                    <img draggable="false" class="img-funcionamento" src="{{ url_for('static', filename='imagens/passo_envio.png')}}" alt="Icone de envio de texto por usuário">
+                    <p class="descricao">Primeiro, um usuário logado no sistema adiciona os PDFs.</p>
+                </div>
+                <img draggable="false" src="{{ url_for('static', filename='imagens/passo_seta.png')}}" alt="Seta para direita">
+                <div class="div-funcionamento">
+                    <img draggable="false" class="img-funcionamento" src="{{ url_for('static', filename='imagens/passo_engrenagem.png')}}" alt="Duas engrenagens">
+                    <p class="descricao">Depois, a Fast ChatBot API cria uma base vetorial das informações, para otimizar as buscas semânticas.</p>
+                </div>
+                <img draggable="false"  src="{{ url_for('static', filename='imagens/passo_seta.png')}}" alt="Seta para direita">
+                <div class="div-funcionamento div-chat">
+                    <img draggable="false" class="img-funcionamento" src="{{ url_for('static', filename='imagens/passo_chat.png')}}" alt="Dois balões de texto">
+                    <p class="descricao">Por fim, com o ChatBot alimentado, é possível realizar perguntas a respeito dos dados.</p>
+                </div>
+            </section>
+        </section>
+        <section class="container-beneficios">
+            <h2 class="titulo">E quais os benefícios?</h2>
+            <section class="infograma-beneficios">
+                <div class="div-beneficios">
+                    <p><span class="marcador">Atualização Dinâmica</span><br>Sua base de informações cresce de acordo com o desenvolvimento da sua aplicação.</p>
+                </div>
+                
+                <img draggable="false" class="res-seta" src="{{ url_for('static', filename='imagens/seta_baixo.png')}}" alt="Seta para baixo">
+                
+                <img draggable="false" class="setas" src="{{ url_for('static', filename='imagens/seta_esquerda.png')}}" alt="Seta para esquerda">
+
+                <div class="div-beneficios div-velocidade">
+                    <img draggable="false" class="logo-beneficios" src="{{ url_for('static', filename='imagens/logo_api.png')}}" alt="Logo API">
+                    <img draggable="false" class="seta-velocidade" src="{{ url_for('static', filename='imagens/seta_baixo.png')}}" alt="Seta para baixo">
+                    <p><span class="marcador">Velocidade</span><br> Evite gasto de tempo com buscas em quantidades massivas de dados.</p>
+                </div>
+                
+                <img draggable="false" class="setas" src="{{ url_for('static', filename='imagens/seta_direita.png')}}" alt="Seta para direita">
+                
+                <img draggable="false" class="res-seta" src="{{ url_for('static', filename='imagens/seta_baixo.png')}}" alt="Seta para baixo">
+                
+                <div class="div-beneficios">
+                    <p><span class="marcador">Interatividade</span><br>Tenha uma interação natural, amigável aos clientes.</p>
+                </div>
+            </section>
+        </section>
+            
+        </section>
+        <h2 class="titulo">Rotas</h2>
+        <section class="container-rotas">
+            <div class="div-rotas">
+                <p class="rota">/chat</p>
+                <p><span class="rota">/enviar-mensagem [POST] →</span> envia cada pergunta do usuário.</p>
+                <p>Body: <pre>    - mensagem</pre></p>
+                <p><span class="rota">/receber-resposta [GET] →</span> retorna cada resposta do sistema.</p>
+            </div>
+            <div class="div-rotas">
+                <p class="rota">/usuario</p>
+                <p><span class="rota">/criar [POST] →</span> cria um usuário que permite adicionar textos. <i>(Precisa estar logado como um ADMIN)</i></p>
+                <p>Body: <pre>    - nome <br>    - email <br>    - senha</pre></p>
+                <p><span class="rota">/entrar [POST] →</span> entra dentro do sistema.</p>
+                <p>Body: <pre>    - email <br>    - senha</pre></p>
+                <p><span class="rota">/todos [GET] →</span> retorna todos os usuários cadastrados. <i>(Precisa estar logado como um ADMIN)</i></p>
+                <p><span class="rota">/deletar [DELETE] →</span> deleta um usuário. <i>(Precisa estar logado como um ADMIN)</i></p>
+                <p>Path Params: <pre>    - id</pre></p>
+                <p><span class="rota">/editar [PUT] →</span> edita um usuário. <i>(Precisa estar logado como um ADMIN)</i></p>
+                <p>Body: <pre>    - nome <br>    - email <br>    - senha</pre></p>
+                <p>Path Params: <pre>    - id</p></pre>
+            </div>
+            <div class="div-rotas">
+                <p class="rota">/texto</p>
+                <p><span class="rota">/adicionar [POST] →</span> adiciona textos no sistema. <i>(Precisa estar logado)</i></p>
+                <p>Body: <pre>    - nome</pre></p>
+                <p>Body Form: <pre>    - pdf</pre></p>
+                <p><span class="rota">/todos [GET] →</span> retornas todos os textos do sistema. <i>(Precisa estar logado)</i></p>
+                <p><span class="rota">/deletar [DELETE] →</span> deleta um texto. <i>(Precisa estar logado)</i></p>
+                <p>Path Params: <pre>    - id</pre></p>
+            </div>
+        </section>
+        <p class="paragrafo-final">Esse projeto foi desenvolvido por <a target="_blank" href="https://www.instagram.com/edgar.pb17" class="link">Francisco Edgar Fernandes de Sousa</a>, <a target="_blank" href="https://www.instagram.com/henrique_n0bre/" class="link">Henrique Nobre Fernandes Coutinho</a> e <a target="_blank" href="https://www.instagram.com/nvb23_11/" class="link">Naum Victor Batista</a> para o projeto de pesquisa, <i>IA e suas Aplicações</i>, da <a target="_blank" href="https://www.instagram.com/cienciadacomputacaooficial/" class="link">Faculdade Católica da Paraíba</a>, sob a coordenação do professor <a target="_blank" href="https://www.instagram.com/rene.gadelha/" class="link">René Nóbrega De Sousa Gadelha</a>, e com a ajuda de <a target="_blank" href="https://www.instagram.com/macelo.ale/"  class="link">Macelo Alexandre Bezerra Viana</a>.</p>
+    </main>
+</body>
+</html>

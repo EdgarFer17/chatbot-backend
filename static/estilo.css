@@ -1,0 +1,207 @@
+:root {
+    --amarelo: #FFCC00;
+    --azul: #002266;
+}
+
+@media (max-width: 982px) {
+  .infograma-funcionamento {
+    flex-direction: column;
+    flex-wrap: wrap;
+  }
+
+  .div-funcionamento {
+    width: 100%;
+  }
+
+  .div-velocidade {
+    margin-top: 0px;
+    }
+
+  .infograma-beneficios {
+    flex-direction: column;
+    flex-wrap: wrap;
+  }
+
+  .res-seta {
+    display: flex;
+  }
+
+  .setas {
+    display: none;
+  }
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 30px;
+}
+
+.container-inicio {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    padding: 0px 100px;
+    margin-bottom: 70px;
+}
+
+.imagem-logo-inicio {
+    width: 100px;
+    margin-bottom: 10px;
+}
+
+.boas-vinda-h1 {
+    font-size: 45px;
+    color: var(--amarelo);
+    font-weight: bold;
+}
+
+.introducao-texto {
+    font-size: 25px;
+    color: var(--azul);
+}
+
+.container-funcionamento {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 20px;
+    margin-bottom: 70px;
+}
+
+.infograma-funcionamento {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 60px;
+}
+
+.div-funcionamento {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 20%;
+}
+
+.img-funcionamento {
+    width: 150px;
+}
+
+.titulo {
+    font-size: 30px;
+    color: var(--amarelo);
+}
+
+.descricao {
+    font-size: 20px;
+    color: var(--azul);
+}
+
+.div-chat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 50px;
+}
+
+.container-beneficios {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    margin-bottom: 70px;
+}
+
+.infograma-beneficios {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+}
+
+.setas {
+    width: 200px;
+    margin: 0px 25px;
+}
+
+.res-seta {
+    display: none;
+}
+
+.div-beneficios {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    width: 300px;
+    font-size: 20px;
+    color: var(--azul);
+}
+
+.div-velocidade {
+    margin-top: 20px;
+}
+
+.logo-beneficios {
+    width: 80%;
+}
+
+.seta-velocidade {
+    height: 200px;
+}
+
+.marcador {
+    font-weight: bold;
+}
+
+
+.container-rotas {
+    text-align: start;
+    width: 100%;
+    font-size: 20px;
+    color: var(--azul);
+    margin-left: 15px;
+    margin-top: 15px;
+    margin-bottom: 70px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.div-rotas {
+    border: 3px dashed var(--amarelo);
+    padding: 10px;
+}
+
+.rota {
+    font-weight: bold;
+}
+
+.paragrafo-final {
+    font-size: 25px;
+    color: var(--azul);
+    margin-bottom: 100px;
+    padding: 0px 80px;
+}
+
+.link {
+    font-weight: bold;
+    text-decoration: underline;
+    color: var(--azul);
+}

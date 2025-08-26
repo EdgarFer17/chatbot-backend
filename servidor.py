@@ -12,8 +12,6 @@ from routes.chat import app_chat_bp
 from routes.inicio import app_inicio_bp
 from routes.texto import app_texto_bp
 
-from flasgger import Swagger
-
 app = Flask(__name__)
 
 # Inicializa o banco, criando o banco e as tabelas se não existirem
@@ -29,8 +27,6 @@ bcrypt.init_app(app)
 
 # Inicializa o SocketIO
 socketio.init_app(app)
-
-Swagger(app)
 
 app.register_blueprint(app_inicio_bp, url_prefix="/")
 app.register_blueprint(app_usuario_bp, url_prefix="/usuario")

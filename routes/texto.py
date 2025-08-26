@@ -40,7 +40,7 @@ def pegar_usuarios():
         })
         return jsonify({
             'mensagem': "Textos do sistema!",
-            'usuarios': textos
+            'textos': textos
         })
     except Exception as erro:
         return jsonify({

@@ -8,15 +8,21 @@ bcrypt = Bcrypt()
 jwt = JWTManager()
 
 @jwt.unauthorized_loader
-def unauthorized_callback(err):
+def sem_autorizacao(err):
     return jsonify({
-        "mensagem": "Token de autorização ausente ou inválido",
+        "mensagem": "Token de autorização ausente ou inválidos!",
         "erro": str(err)
     }), 401
 
 @jwt.invalid_token_loader
-def invalid_token_callback(err):
+def token_invalido(err):
     return jsonify({
-        "mensagem": "Token inválido",
+        "mensagem": "Token inválido!",
         "erro": err
     }), 422
+
+@jwt.expired_token_loader
+def token_expirado(header, payload):
+    return jsonify({
+        "mensagem": "Token expirado!"
+    }), 401

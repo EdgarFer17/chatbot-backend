@@ -11,10 +11,54 @@
     <main>
         <section class="container-inicio">
             <img draggable="false" class="imagem-logo-inicio" src="{{ url_for('static', filename='imagens/logo_api.png')}}" alt="Logo API">
+            <nav>
+                <ul>
+                    <li><a href="#funcionamento" class="scroll">Funcionamento</a></li>
+                    <li><a href="#beneficios" class="scroll">Benefícios</a></li>
+                    <li><a href="#rotas" class="scroll">Rotas</a></li>
+                    <li><a href="#creditos" class="scroll">Créditos</a></li>
+                </ul>
+            </nav>
+
+            <script>
+                  document.querySelectorAll('a.scroll').forEach(link => {
+                    link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const alvo = document.querySelector(this.getAttribute('href'));
+
+                    const targetPosition = alvo.getBoundingClientRect().top + window.pageYOffset;
+                    const startPosition = window.pageYOffset;
+                    const distance = targetPosition - startPosition;
+                    const duration = 1200;
+                    let start = null;
+
+                    function animation(currentTime) {
+                        if (start === null) start = currentTime;
+                        const progress = currentTime - start;
+                        const scroll = easeInOutQuad(progress, startPosition, distance, duration);
+                        window.scrollTo(0, scroll);
+
+                        if (progress < duration) {
+                        requestAnimationFrame(animation);
+                        }
+                    }
+
+                    function easeInOutQuad(t, b, c, d) {
+                        t /= d / 2;
+                        if (t < 1) return c / 2 * t * t + b;
+                        t--;
+                        return -c / 2 * (t * (t - 2) - 1) + b;
+                    }
+
+                    requestAnimationFrame(animation);
+                    });
+                });
+            </script>
+
             <h1 class="boas-vinda-h1">Bem vindo ao Fast ChatBot API</h1>
             <p class="introducao-texto">Essa é uma API de Integração com Chatbot via PDFs que foi desenvolvida para permitir que documentos em formato PDF sejam enviados, processados e transformados em conhecimento acessível dentro de um assistente virtual. Dessa forma, informações como editais, comunicados, calendários e manuais podem ser consultadas de maneira rápida e interativa através do chatbot. O objetivo dela é facilitar o acesso a informações institucionais ou corporativas, eliminando a necessidade de buscas manuais em documentos extensos. Com a Fast ChatBot API, os usuários podem simplesmente perguntar ao chatbot, que responde utilizando o conteúdo previamente indexado a partir dos PDFs.</p>
         </section>
-        <section class="container-funcionamento">
+        <section id="funcionamento" class="container-funcionamento">
             <h2 class="titulo">Como o Fast ChatBot API funciona?</h2>
             <section class="infograma-funcionamento">
                 <div class="div-funcionamento">
@@ -33,7 +77,7 @@
                 </div>
             </section>
         </section>
-        <section class="container-beneficios">
+        <section id="beneficios" class="container-beneficios">
             <h2 class="titulo">E quais os benefícios?</h2>
             <section class="infograma-beneficios">
                 <div class="div-beneficios">
@@ -61,13 +105,12 @@
         </section>
             
         </section>
-        <h2 class="titulo">Rotas</h2>
+        <h2 id="rotas" class="titulo">Rotas</h2>
         <section class="container-rotas">
             <div class="div-rotas">
                 <p class="rota">/chat</p>
                 <p><span class="rota">/enviar-mensagem [POST] →</span> envia cada pergunta do usuário.</p>
                 <p>Body: <pre>    - mensagem</pre></p>
-                <p><span class="rota">/receber-resposta [GET] →</span> retorna cada resposta do sistema.</p>
             </div>
             <div class="div-rotas">
                 <p class="rota">/usuario</p>
@@ -85,14 +128,13 @@
             <div class="div-rotas">
                 <p class="rota">/texto</p>
                 <p><span class="rota">/adicionar [POST] →</span> adiciona textos no sistema. <i>(Precisa estar logado)</i></p>
-                <p>Body: <pre>    - nome</pre></p>
-                <p>Body Form: <pre>    - pdf</pre></p>
+                <p>Body FormData: <pre>    - arquivo_pdf</pre><pre>    - nome_documento</pre></p>
                 <p><span class="rota">/todos [GET] →</span> retornas todos os textos do sistema. <i>(Precisa estar logado)</i></p>
                 <p><span class="rota">/deletar [DELETE] →</span> deleta um texto. <i>(Precisa estar logado)</i></p>
                 <p>Path Params: <pre>    - id</pre></p>
             </div>
         </section>
-        <p class="paragrafo-final">Esse projeto foi desenvolvido por <a target="_blank" href="https://www.instagram.com/edgar.pb17" class="link">Francisco Edgar Fernandes de Sousa</a>, <a target="_blank" href="https://www.instagram.com/henrique_n0bre/" class="link">Henrique Nobre Fernandes Coutinho</a> e <a target="_blank" href="https://www.instagram.com/nvb23_11/" class="link">Naum Victor Batista</a> para o projeto de pesquisa, <i>IA e suas Aplicações</i>, da <a target="_blank" href="https://www.instagram.com/cienciadacomputacaooficial/" class="link">Faculdade Católica da Paraíba</a>, sob a coordenação do professor <a target="_blank" href="https://www.instagram.com/rene.gadelha/" class="link">René Nóbrega De Sousa Gadelha</a>, e com a ajuda de <a target="_blank" href="https://www.instagram.com/macelo.ale/"  class="link">Macelo Alexandre Bezerra Viana</a>.</p>
+        <p id="creditos" class="paragrafo-final">Esse projeto foi desenvolvido por <a target="_blank" href="https://www.instagram.com/edgar.pb17" class="link">Francisco Edgar Fernandes de Sousa</a>, <a target="_blank" href="https://www.instagram.com/henrique_n0bre/" class="link">Henrique Nobre Fernandes Coutinho</a> e <a target="_blank" href="https://www.instagram.com/nvb23_11/" class="link">Naum Victor Batista</a> para o projeto de pesquisa, <i>IA e suas Aplicações</i>, da <a target="_blank" href="https://www.instagram.com/cienciadacomputacaooficial/" class="link">Faculdade Católica da Paraíba</a>, sob a coordenação do professor <a target="_blank" href="https://www.instagram.com/rene.gadelha/" class="link">René Nóbrega De Sousa Gadelha</a>, e com a ajuda de <a target="_blank" href="https://www.instagram.com/macelo.ale/"  class="link">Macelo Alexandre Bezerra Viana</a>.</p>
     </main>
 </body>
 </html>

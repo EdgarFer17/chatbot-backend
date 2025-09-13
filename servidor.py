@@ -9,6 +9,7 @@ from os import getenv
 
 from routes.usuario import app_usuario_bp
 from routes.chat import app_chat_bp
+from routes.chat_prototipo import app_chat_prototipo_bp
 from routes.inicio import app_inicio_bp
 from routes.texto import app_texto_bp
 
@@ -31,6 +32,7 @@ socketio.init_app(app)
 app.register_blueprint(app_inicio_bp, url_prefix="/")
 app.register_blueprint(app_usuario_bp, url_prefix="/usuario")
 app.register_blueprint(app_chat_bp, url_prefix="/chat")
+app.register_blueprint(app_chat_prototipo_bp, url_prefix="/chat-prototipo")
 app.register_blueprint(app_texto_bp, url_prefix="/texto")
 
 if __name__ == '__main__':

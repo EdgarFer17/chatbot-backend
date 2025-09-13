@@ -32,7 +32,7 @@ def buscador(pergunta_usuario):
                 LIMIAR = 50
 
                 melhores_resultados = [
-                    documentos[i]['conteudo']
+                    documentos[i]['CONTEUDO']
                     for d, i in zip(distancia[0], posicoes[0])
                     if d < LIMIAR
                 ]

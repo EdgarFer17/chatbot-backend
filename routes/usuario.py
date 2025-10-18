@@ -1,11 +1,25 @@
 from flask import Blueprint, request, jsonify
-from flask_jwt_extended import jwt_required, get_jwt_identity, create_access_token
+from flask_jwt_extended import jwt_required, get_jwt_identity, create_access_token, create_refresh_token, set_access_cookies, set_refresh_cookies, unset_jwt_cookies
 from datetime import timedelta
 from extencoes import bcrypt
 
 from services.usuario import cadastrar_usuario, pega_usuario_por_email, pega_usuario_por_id, deletar_usuario, editar_usuario, pega_todos_usuarios
 
 app_usuario_bp = Blueprint("app_usuario_bp", __name__)
+
+
+@app_usuario_bp.route('/eu', methods=['GET'])
+@jwt_required()
+def retorna_usuario():
+    try:
+        usuarioLogado = get_jwt_identity()
+        usuario = pega_usuario_por_id(usuarioLogado)
+        usuario.pop('SENHA')
+        return jsonify(usuario), 200
+    except Exception as erro:
+        return jsonify({
+            'mensagem': f"Usuário não logado: {erro}"
+        }), 500
 
 @app_usuario_bp.route('/criar', methods=['POST'])
 @jwt_required()
@@ -59,16 +73,37 @@ def entrar_conta():
                 'mensagem': "Senha incorreta!"
             }), 404
         
-        token = create_access_token(identity=str(int(usuario['IDUSUARIO'])), expires_delta=timedelta(days=1))
+        tokenAcesso = create_access_token(identity=str(int(usuario['IDUSUARIO'])), expires_delta=timedelta(days=1))
+        tokenRefresh = create_refresh_token(identity=str(int(usuario['IDUSUARIO'])), expires_delta=timedelta(days=3))
 
-        return jsonify({
-            'mensagem': "Usuário entrou na conta!",
-            "token": token
-        }), 201
+        usuario = dict(usuario)
+        usuario.pop('SENHA', None)
+
+        resp = jsonify(usuario)
+
+        set_access_cookies(resp, tokenAcesso)
+        set_refresh_cookies(resp, tokenRefresh)
+
+        return resp, 201
     except Exception as erro:
         return jsonify({
-            'mensagem': f"Erro ao entrar no siatema! {erro}"
+            'mensagem': f"Erro ao entrar no sistema! {erro}"
         }), 500
+    
+
+@app_usuario_bp.post("/recarregar")
+def recarregar():
+    identity = get_jwt_identity()
+    novoToken = create_access_token(identity=identity)
+    set_access_cookies(jsonify({"recarregar": True}), novoToken)
+    return "Recarregado novo token de acesso!"
+
+
+@app_usuario_bp.post("/sair")
+def logout():
+    resp = jsonify({"mensagem": "Usuário saiu da conta com sucesso!"})
+    unset_jwt_cookies(resp)
+    return resp, 200
 
 @app_usuario_bp.route("/todos", methods=['GET'])
 @jwt_required()

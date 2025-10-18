@@ -60,7 +60,7 @@ def buscador(pergunta_usuario):
                     Resposta:
                     """
 
-                    resposta = cliente.models.generate_content( model='gemini-1.5-flash', contents=prompt).text
+                    resposta = cliente.models.generate_content( model='gemini-2.5-flash', contents=prompt).text
 
                     return resposta
             else:
